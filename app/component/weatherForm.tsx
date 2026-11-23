@@ -10,7 +10,7 @@ export default function WeatherForm({ city, setCity, fetchWeather }: WeatherForm
         setCity(e.target.value);
     };
 
-    function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
             e.preventDefault();
             fetchWeather();
             setCity("");

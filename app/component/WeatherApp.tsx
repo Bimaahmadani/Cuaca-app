@@ -1,4 +1,3 @@
-
 'use client'
 
 import { useState } from 'react';
@@ -18,7 +17,7 @@ export default function WeatherApp() {
       return;
     }
 
-    const apiKey = process.env.NEXT_PUBLIC_VISUALCR_API_KEY;
+    const apiKey = process.env.VISUALCR_API_KEY;
 
     if (!apiKey) {
       setError('API key is not configured.');

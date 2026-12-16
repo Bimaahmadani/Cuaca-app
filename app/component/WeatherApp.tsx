@@ -4,50 +4,65 @@ import { useState } from 'react';
 import WeatherForm from './WeatherForm';
 
 export default function WeatherApp() {
+  // State untuk menyimpan input kota dari pengguna.
   const [city, setCity] = useState('');
+
+  // Menyimpan data cuaca yang diterima dari route.ts.
   const [weather, setWeather] = useState<unknown>(null);
+
+  // Mengontrol status loading selama request berlangsung.
   const [loading, setLoading] = useState(false);
+
+  // Menyimpan pesan error jika request gagal.
   const [error, setError] = useState('');
 
   const fetchWeather = async (): Promise<void> => {
+    // Menghapus spasi di awal dan akhir input.
     const searchCity = city.trim();
 
+    // Validasi input sebelum mengirim request.
     if (!searchCity) {
       setError('Please enter a city name.');
+      setWeather(null);
       return;
     }
 
-    const apiKey = process.env.VISUALCR_API_KEY;
-
-    if (!apiKey) {
-      setError('API key is not configured.');
-      return;
-    }
-
-    const url = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${encodeURIComponent(searchCity)}?key=${apiKey}`;
-
+    // Mengaktifkan loading dan menghapus error sebelumnya.
     setLoading(true);
     setError('');
 
     try {
-      const response = await fetch(url);
+      // Mengirim GET request ke Route Handler milik Next.js.
+      // Nama kota dikirim sebagai query parameter.
+      const response = await fetch(
+        `/api/weather?city=${encodeURIComponent(searchCity)}`
+      );
 
+      // Mengubah response JSON menjadi objek JavaScript.
+      const result = await response.json();
+
+      // Memeriksa status HTTP dari route.ts.
       if (!response.ok) {
-        const errorMessage = await response.text();
-        throw new Error(errorMessage || 'Failed to fetch weather data.');
+        throw new Error(
+          result.error || 'Failed to fetch weather data.'
+        );
       }
 
-      const data = await response.json();
+      // Menyimpan data cuaca dari properti data.
+      setWeather(result.data);
 
-      setWeather(data);
     } catch (err) {
+      // Menangani error dari request maupun proses parsing.
       setError(
         err instanceof Error
           ? err.message
           : 'An unexpected error occurred.'
       );
+
       setWeather(null);
+
     } finally {
+      // Mematikan loading baik request berhasil maupun gagal.
       setLoading(false);
     }
   };
@@ -64,7 +79,7 @@ export default function WeatherApp() {
 
       {error && <p className="text-red-500">{error}</p>}
 
-      {/* WeatherCard akan ditambahkan pada tahap berikutnya */}
+      {/* WeatherCard akan ditambahkan pada tahap berikutnya. */}
     </main>
   );
 }

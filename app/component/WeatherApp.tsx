@@ -2,13 +2,16 @@
 
 import { useState } from 'react';
 import WeatherForm from './WeatherForm';
+import WeatherCard, {
+  type VisualCrossingWeather,
+} from './WeatherCard';
 
 export default function WeatherApp() {
   // State untuk menyimpan input kota dari pengguna.
   const [city, setCity] = useState('');
 
   // Menyimpan data cuaca yang diterima dari route.ts.
-  const [weather, setWeather] = useState<unknown>(null);
+  const [weather, setWeather] =   useState<VisualCrossingWeather | null>(null);
 
   // Mengontrol status loading selama request berlangsung.
   const [loading, setLoading] = useState(false);
@@ -79,7 +82,7 @@ export default function WeatherApp() {
 
       {error && <p className="text-red-500">{error}</p>}
 
-      {/* WeatherCard akan ditambahkan pada tahap berikutnya. */}
+      <WeatherCard weatherData={weather} />
     </main>
   );
 }

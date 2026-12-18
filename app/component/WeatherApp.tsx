@@ -71,7 +71,7 @@ export default function WeatherApp() {
   };
 
   return (
-    <main className="flex flex-col gap-4 p-4">
+    <main className="flex flex-col gap-4 py-4 px-20">
       <WeatherForm
         city={city}
         setCity={setCity}

@@ -62,31 +62,35 @@ export default function WeatherCard({
 
   return (
     <section className="weather-card">
-      {/* Nama kota atau alamat lokasi hasil pencarian. */}
-      <h2 className="city">
-        {weatherData.resolvedAddress}
-      </h2>
+      <div className="bg-white opacity-60 rounded-xl p-4 border-2 border-gray-500 text-black">
+        {/* Nama kota atau alamat lokasi hasil pencarian. */}
+        <h2 className="city text-xl font-medium">
+          {weatherData.resolvedAddress}
+        </h2>
+        
+        {/* Menampilkan suhu dan tombol pergantian satuan. */}
+        <div className="temperature text-5xl font-bold">
+          
+          {renderTemperature(current.temp)}
+
+          <span>
+            <button
+              type="button"
+              onClick={toggleTemperature}
+              className="temp-unit ease-in-out"
+              aria-label="Change temperature unit"
+            >
+              {isCelsius ? '°C' : '°F'}
+            </button>
+          </span>
+        </div>
+
+      </div>
 
       {/* Tanggal berdasarkan waktu pengamatan cuaca. */}
       <p className="date">
         {weatherDate.toLocaleDateString('id-ID', dateOptions)}
       </p>
-
-      {/* Menampilkan suhu dan tombol pergantian satuan. */}
-      <div className="temperature">
-        {renderTemperature(current.temp)}
-
-        <span>
-          <button
-            type="button"
-            onClick={toggleTemperature}
-            className="temp-unit"
-            aria-label="Change temperature unit"
-          >
-            {isCelsius ? '°C | °F' : '°F | °C'}
-          </button>
-        </span>
-      </div>
 
       {/* Deskripsi kondisi cuaca. */}
       <p className="description">
